@@ -68,29 +68,9 @@ spec:
     websockets:
       # -- By enabling this, an additional listener with protocol websockets is added in the mosquitto config.
       enabled: false
-    configmap:
-      config:
-        enabled: true
-        data:
-          mosquitto.conf: |
-            listener {{ .Values.service.main.ports.main.targetPort }}
-            {{- if .Values.websockets.enabled }}
-            listener {{ .Values.service.websockets.ports.websockets.targetPort }}
-            protocol websockets
-            {{- end }}
-            {{- if .Values.auth.enabled }}
-            allow_anonymous false
-            {{- else }}
-            allow_anonymous true
-            {{- end }}
-            {{- if .Values.persistence.data.enabled }}
-            persistence true
-            persistence_location {{ .Values.persistence.data.mountPath }}
-            autosave_interval 1800
-            {{- end }}
-            {{- if .Values.persistence.configinc.enabled }}
-            include_dir {{ .Values.persistence.configinc.mountPath }}
-            {{- end }}
+    # Chart 21 starts /usr/sbin/mosquitto -c /etc/mosquitto/mosquitto.conf, so the config
+    # file must be mounted there. data/configinc keep their old paths on purpose:
+    # configinc/passwordconfig.conf hardcodes password_file /mosquitto/configinc/passwordfile.
     persistence:
       data:
         enabled: true
@@ -108,7 +88,7 @@ spec:
         existingClaim: ""
       mosquitto-config:
         enabled: true
-        mountPath: "/mosquitto/config/mosquitto.conf"
+        mountPath: "/etc/mosquitto/mosquitto.conf"
         subPath: "mosquitto.conf"
         type: configmap
         objectName: config  
