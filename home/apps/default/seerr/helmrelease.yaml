@@ -23,6 +23,15 @@ spec:
       # apps to one node. Pointless on NFS; blocks the descheduler from rebalancing.
       defaultAffinity: false
 
+    # Chart 18 defaults CNPG to PG18. The in-place pg_upgrade from the old
+    # 16.15 (bullseye) image to 18.7-standard-trixie fails (old binaries need
+    # libssl1.1). Stay on 16 (16.16-standard-trixie) so the cluster rolls back;
+    # a later PG18 upgrade will then run trixie -> trixie.
+    dependencies:
+      postgresql:
+        operator:
+          pgVersion: 16
+
     # ───────────────────────────────────────────────
     # Disable metrics to avoid ServiceMonitor CRDs
     # ───────────────────────────────────────────────
