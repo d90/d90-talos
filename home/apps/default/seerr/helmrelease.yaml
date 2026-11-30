@@ -72,7 +72,7 @@ spec:
         storageClass: nfs-client
         size: 10Gi
         existingClaim: ""
-        mountPath: /app/config
+        mountPath: /config # chart 18+ image reads config from /config (was /app/config)
 
     # ───────────────────────────────────────────────
     # Workload + PRODUCTION-GRADE PROBES
