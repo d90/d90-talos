@@ -3,6 +3,7 @@ kind: Kustomization
 resources:
   - bazarr.yaml
   - deluge.yaml
+  - dispatcharr.yaml
   - hass.yaml
   - homebox.yaml
   - homepage.yaml

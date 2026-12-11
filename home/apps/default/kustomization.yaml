@@ -5,6 +5,7 @@ resources:
 - configmaps
 - cloudnative-pg
 - deluge
+- dispatcharr
 - dynamic-dns
 - homepage-dashboard
 - homeassistant
