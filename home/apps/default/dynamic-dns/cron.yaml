@@ -11,7 +11,7 @@ spec:
       template:
         spec:
           containers:
-          - image: docker.io/bshaw/route53-dyndns:5@sha256:90561a62d95990a7a2767966fbc09900cfb726376c4452e5283a891a59ce60bc
+          - image: docker.io/bshaw/route53-dyndns:5@sha256:5fae6b79ba25186fbdbc3b76b84e940736ed5d2b4ff1bc2c5d25f449a586e531
             name: route53-dyndns
             imagePullPolicy: Always
             envFrom:
