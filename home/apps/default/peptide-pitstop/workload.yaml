@@ -38,7 +38,7 @@ spec:
       containers:
         - imagePullPolicy: IfNotPresent
           name: *app
-          image: ghcr.io/d90/peptide-pitstop:1.28.1-hl.3@sha256:462e0dc50c45ec7dc425d35a680ecefce8a662a269efcc3bb33fbc6ea108ea8b
+          image: ghcr.io/d90/peptide-pitstop:1.28.1-hl.4@sha256:5d6e25191e34f918e4d9dd9c937c991315523c65b95907f2868a314ece50bf06
           securityContext:
             runAsUser: 1001
             runAsGroup: 1001
