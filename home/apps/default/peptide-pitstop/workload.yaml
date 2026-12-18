@@ -38,7 +38,7 @@ spec:
       containers:
         - imagePullPolicy: IfNotPresent
           name: *app
-          image: ghcr.io/kavo91/peptide-pitstop:1.28.1@sha256:f253eff397b0e835df0143c19701352db1477f5faa32f01139a62e681a92b49f
+          image: ghcr.io/d90/peptide-pitstop:1.28.1-hl.2@sha256:19705851b65d68c0bb7f1d03a9f1b231d288a5b2ab3d4fe2416e9f4d9a78c1db
           securityContext:
             runAsUser: 1001
             runAsGroup: 1001
@@ -59,6 +59,8 @@ spec:
               value: "1"
             - name: NEXT_TELEMETRY_DISABLED
               value: "1"
+            - name: WEIGHT_UNIT
+              value: lb
           envFrom:
             - prefix: ''
               secretRef:
