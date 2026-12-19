@@ -134,6 +134,17 @@
         "major"
       ],
       "automerge": false
+    },
+    {
+      "description": "peptide-pitstop fork builds (1.28.1-hl.N): follow the -hl.N build counter; never automerge, review every build (health data)",
+      "matchPackageNames": [
+        "ghcr.io/d90/peptide-pitstop"
+      ],
+      "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)-hl\\.(?<build>\\d+)$",
+      "automerge": false,
+      "addLabels": [
+        "peptide-pitstop"
+      ]
     }
   ],
   "customManagers": [
