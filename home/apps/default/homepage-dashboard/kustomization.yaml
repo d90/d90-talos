@@ -3,5 +3,4 @@ kind: Kustomization
 resources:
 - tls.yaml
 - helmrelease.yaml
-- brand-configmap.yaml
 - secret.values.sops.yaml
