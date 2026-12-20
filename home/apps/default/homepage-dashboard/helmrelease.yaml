@@ -373,7 +373,7 @@ spec:
                 columns: 2
           custom.css: |
             /* d90 banner above the header widgets */
-            #page_container::before {
+            #inner_wrapper::before {
               content: "";
               display: block;
               height: 110px;
