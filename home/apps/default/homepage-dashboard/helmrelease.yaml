@@ -108,6 +108,15 @@ spec:
         mountPath: /app/public/images   # Where the web server looks for files
         readOnly: true        
         
+      # d90 brand assets (favicon, header icon, banner) from ConfigMap
+      # homepage-brand; served at /d90/<file>
+      brand:
+        enabled: true
+        type: configmap
+        objectName: homepage-brand
+        expandObjectName: false
+        mountPath: /app/public/d90
+        readOnly: true
       kubernetes-config:
         enabled: true
         mountPath: /app/config/kubernetes.yaml
@@ -263,7 +272,7 @@ spec:
               brightness: 50 # 0, 50, 75... see https://tailwindcss.com/docs/backdrop-brightness
               opacity: 100 # 0-100
         
-            # favicon: /images/icons/devil.png
+            favicon: /d90/favicon-32.png
         
             theme: dark
             color: slate
@@ -371,10 +380,20 @@ spec:
                 header: true
                 style: column
                 columns: 2
-          custom.css: ""
+          custom.css: |
+            /* d90 banner above the header widgets */
+            #page_container::before {
+              content: "";
+              display: block;
+              height: 110px;
+              margin: 0 auto 0.5rem;
+              background: url(/d90/banner.png) center / contain no-repeat;
+            }
           custom.js: ""
           # bookmarks.yaml + services.yaml come from the SOPS secret homepage-values (valuesFrom)
           widgets.yaml: |
+            - logo:
+                icon: /d90/favicon.png
             - kubernetes:
                 cluster:
                   show: true
