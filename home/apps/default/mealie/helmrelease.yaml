@@ -33,11 +33,12 @@ spec:
       defaultAffinity: false
 
     # ───────────────────────────────────────────────
-    # Disable built-in CNPG — we manage the cluster
-    # externally via database.yaml
+    # Disable built-in Postgres dependency — we manage the cluster
+    # externally via database.yaml (chart 29 injects DB_* into its own
+    # api secret when this is enabled, colliding with the env below)
     # ───────────────────────────────────────────────
-    cnpg:
-      main:
+    dependencies:
+      postgresql:
         enabled: false
 
     # ───────────────────────────────────────────────
