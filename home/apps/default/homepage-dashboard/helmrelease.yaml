@@ -263,7 +263,7 @@ spec:
               brightness: 50 # 0, 50, 75... see https://tailwindcss.com/docs/backdrop-brightness
               opacity: 100 # 0-100
         
-            favicon: /images/brand/favicon-32.png
+            favicon: /images/brand/favicon.png
         
             theme: dark
             color: slate
@@ -378,7 +378,7 @@ spec:
               display: block;
               height: 110px;
               margin: 0 auto 0.5rem;
-              background: url(/images/brand/banner-raw.png) center / contain no-repeat;
+              background: url(/images/brand/banner.png) center / contain no-repeat;
             }
           custom.js: ""
           # bookmarks.yaml + services.yaml come from the SOPS secret homepage-values (valuesFrom)
