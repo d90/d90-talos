@@ -4,6 +4,7 @@ resources:
   - namespaces
   - cert-manager
   - descheduler
+  - metrics-server
   - reloader
   - storage
   # - vgpu
