@@ -9,6 +9,7 @@ resources:
 - databasus.yaml
 - descheduler.yaml
 - jetstack.yaml
+- metrics-server.yaml
 - nfs-subdir-external-provisioner.yaml
 - prometheus-community.yaml
 # - traefik.yaml
