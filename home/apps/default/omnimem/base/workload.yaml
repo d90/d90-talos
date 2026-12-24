@@ -1,0 +1,81 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: omnimem
+  namespace: default
+spec:
+  # SQLite in WAL mode on NFS: only ever one pod. Never scale up, and keep Recreate.
+  replicas: 1
+  revisionHistoryLimit: 2
+  strategy:
+    type: Recreate
+  template:
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: omnimem
+          image: richarvey/omnimem:7.2.0@sha256:fa02189c17075bce5f57b91c90792b450d7e6bef1c0d66b54f3c25155276686f
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            runAsUser: 1000
+            runAsGroup: 1000
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          ports:
+            - name: http
+              containerPort: 8765
+          env:
+            - name: MCP_HOST
+              value: 0.0.0.0
+            - name: OMNIMEM_DB
+              value: /data/omnimem.db
+            - name: HF_HOME
+              value: /data/hf-cache
+            - name: ADMIN_PANEL
+              value: "false"
+            - name: UPDATE_CHECK # Renovate handles updates
+              value: "false"
+          envFrom:
+            - secretRef:
+                name: omnimem-secret # set per instance
+                optional: false
+          resources:
+            requests:
+              cpu: 50m
+              memory: 256Mi
+            limits:
+              memory: 1Gi
+          volumeMounts:
+            - name: data
+              mountPath: /data
+          # First start downloads the embedding model (~90 MB).
+          startupProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 60
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 30
+            timeoutSeconds: 10
+            failureThreshold: 3
+      restartPolicy: Always
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: omnimem-data

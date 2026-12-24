@@ -24,6 +24,10 @@ scripts/
 
 Secrets are encrypted in place with [SOPS](https://github.com/getsops/sops) + age (`*.sops.yaml`, or plain `.yaml` files with SOPS-encrypted `data`/`stringData` values — e.g. `home/apps/default/configmaps/lsio-defaults.yaml`). Flux's kustomize-controller decrypts them on reconcile using the age key stored as the `sops-age` secret in `flux-system` — see `scripts/bootstrap.sh` for how that secret gets created. Never commit an unencrypted age private key or plaintext secret values.
 
+## App docs
+
+- [OmniMem](home/apps/default/omnimem/README.md): work and personal memory servers for Claude Code (endpoints, client setup, backups)
+
 ## Bootstrapping a cluster
 
 `scripts/bootstrap.sh` documents the sequence (apply Talos configs → bootstrap etcd → fetch kubeconfig → create the `sops-age` secret → `flux bootstrap github`), but the actual commands are commented out — treat it as a checklist, not a script to run unattended.

@@ -13,6 +13,8 @@ resources:
   # - lidarr.yaml
   - netbootxyz.yaml
   - nzbget.yaml
+  - omnimem-personal.yaml
+  - omnimem-work.yaml
   - peptide-pitstop.yaml
   - profilarr.yaml
   - prowlarr.yaml

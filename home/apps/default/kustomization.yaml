@@ -17,6 +17,7 @@ resources:
 - mosquitto
 - netbootxyz
 - nzbget
+- omnimem
 - peptide-pitstop
 - profilarr
 - prowlarr
