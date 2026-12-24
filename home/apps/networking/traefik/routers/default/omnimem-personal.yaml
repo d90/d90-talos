@@ -1,0 +1,17 @@
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: omnimem-personal
+  namespace: default
+spec:
+  entryPoints:
+    - websecure
+  routes:
+  - match: Host(`omnimem-personal.d90.name`)
+    kind: Rule
+    services:
+    - name: omnimem-personal
+      kind: Service
+      port: 8765
+  tls:
+    secretName: tls.omnimem-personal

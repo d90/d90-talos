@@ -145,6 +145,16 @@
       "addLabels": [
         "peptide-pitstop"
       ]
+    },
+    {
+      "description": "omnimem: never automerge; releases can migrate the SQLite store one-way. Export both instances first (see home/apps/default/omnimem/README.md).",
+      "matchPackageNames": [
+        "richarvey/omnimem"
+      ],
+      "automerge": false,
+      "addLabels": [
+        "omnimem"
+      ]
     }
   ],
   "customManagers": [
