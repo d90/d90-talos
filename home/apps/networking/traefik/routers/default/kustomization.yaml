@@ -10,7 +10,7 @@ resources:
   - journiv.yaml
   - mealie.yaml
   # - jellyfin.yaml
-  # - lidarr.yaml
+  - lidarr.yaml
   - netbootxyz.yaml
   - nzbget.yaml
   - omnimem-personal.yaml
